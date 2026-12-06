@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/different-change/eutropos"
 url: "https://different-change.github.io/eutropos/"
 license: MIT
-version: "1.0.3"
-date-released: "2026-11-23"
+version: "1.0.4"
+date-released: "2026-12-06"
 keywords:
   - robotics
   - embodied-ai

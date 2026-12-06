@@ -8,6 +8,7 @@ const INSTALL_CMD = BRAND_CONFIG.PINNED_INSTALL_CMD;
 
 const copyBtn = document.getElementById("btn-copy-install");
 const installCodeEl = document.getElementById("home-install-code");
+if (installCodeEl) installCodeEl.textContent = INSTALL_CMD;
 const copyStatusEl = document.getElementById("copy-status");
 if (copyBtn) {
   copyBtn.addEventListener("click", async () => {

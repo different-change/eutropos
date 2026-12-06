@@ -8,19 +8,24 @@ on:
 permissions:
   id-token: write
   attestations: write
-  contents: read
+  contents: write
 
 jobs:
-  attest:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build wheel and sdist and verify bundled fonts & tag match
+      - name: Install build and PDF render dependencies
         run: |
-          python -m pip install --upgrade pip build
+          python -m pip install --upgrade pip build playwright pypdf
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1 && ! command -v chromium-browser >/dev/null 2>&1; then
+            python -m playwright install chromium
+          fi
+      - name: Build wheel & sdist and verify bundled fonts & tag match
+        run: |
           python -m build --outdir referee/dist ./referee
           python - <<'PY'
           import os, tarfile, tomllib, zipfile
@@ -40,9 +45,88 @@ jobs:
               assert len(fonts) == 3, f"Expected 3 .woff2 in sdist, got {fonts}"
           print(f"RELEASE_DIST_VERIFIED: {whls[0].name}, {sdists[0].name}")
           PY
+      - name: Render and verify Partner Brief PDF from headless Chrome
+        run: |
+          python - <<'PY'
+          import functools, http.server, os, shutil, socketserver, threading
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          from pypdf import PdfReader
+
+          class QuietHandler(http.server.SimpleHTTPRequestHandler):
+              def log_message(self, *args):
+                  pass
+
+          class ThreadingHTTP(socketserver.ThreadingMixIn, http.server.HTTPServer):
+              daemon_threads = True
+              allow_reuse_address = True
+
+          ref_name = os.environ["GITHUB_REF_NAME"]
+          out_pdf = Path("referee/dist") / f"Eutropos-Deck-{ref_name}-partner.pdf"
+          exe = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+          handler = functools.partial(QuietHandler, directory=".")
+          with ThreadingHTTP(("127.0.0.1", 0), handler) as httpd:
+              port = httpd.server_address[1]
+              threading.Thread(target=httpd.serve_forever, daemon=True).start()
+              try:
+                  with sync_playwright() as p:
+                      launch_kwargs = {"headless": True}
+                      if exe:
+                          launch_kwargs["executable_path"] = exe
+                      browser = p.chromium.launch(**launch_kwargs)
+                      page = browser.new_page(viewport={"width": 1280, "height": 720})
+                      errors = []
+                      page.on("pageerror", lambda exc: errors.append(str(exc)))
+                      page.goto(f"http://127.0.0.1:{port}/pitch/deck.html?track=partner", wait_until="load")
+                      page.evaluate("() => document.fonts.ready")
+                      page.wait_for_function(
+                          '() => { const svg = document.querySelector("#deck-a4-chart svg"); const imgs = Array.from(document.querySelectorAll("#deck-showcase img")); return Boolean(svg) && imgs.length === 6 && imgs.every(i => i.complete && i.naturalWidth === 640); }',
+                          timeout=25000,
+                      )
+                      page.emulate_media(media="print")
+                      page.wait_for_timeout(200)
+                      overflow = page.evaluate(
+                          '() => { const bad = []; for (const s of document.querySelectorAll(".slide")) { if (s.scrollHeight > s.clientHeight + 2 || s.scrollWidth > s.clientWidth + 2) { bad.push({ slide: s.getAttribute("data-slide"), sh: s.scrollHeight, ch: s.clientHeight }); } } return bad; }'
+                      )
+                      assert not overflow, f"Print overflow slides: {overflow}"
+                      assert not errors, f"Page errors: {errors}"
+                      page.pdf(
+                          path=str(out_pdf),
+                          prefer_css_page_size=True,
+                          print_background=True,
+                          display_header_footer=False,
+                          margin={"top": "0", "right": "0", "bottom": "0", "left": "0"},
+                      )
+                      browser.close()
+              finally:
+                  httpd.shutdown()
+
+          reader = PdfReader(str(out_pdf))
+          assert len(reader.pages) == 12, f"Expected 12 pages, got {len(reader.pages)}"
+          print(f"RENDERED_PARTNER_PDF: {out_pdf.name} ({out_pdf.stat().st_size} bytes, 12 pages)")
+          PY
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd referee/dist
+          sha256sum *.whl *.tar.gz "Eutropos-Deck-${GITHUB_REF_NAME}-partner.pdf" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
       - name: Generate build provenance attestations
         uses: actions/attest-build-provenance@v2
         with:
           subject-path: |
             referee/dist/*.whl
             referee/dist/*.tar.gz
+            referee/dist/Eutropos-Deck-*-partner.pdf
+            referee/dist/SHA256SUMS.txt
+      - name: Publish GitHub Release with attested runner assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            referee/dist/*.whl \
+            referee/dist/*.tar.gz \
+            "referee/dist/Eutropos-Deck-${GITHUB_REF_NAME}-partner.pdf" \
+            referee/dist/SHA256SUMS.txt \
+            --verify-tag \
+            --title "Eutropos Referee ${GITHUB_REF_NAME}" \
+            --generate-notes

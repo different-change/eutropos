@@ -89,7 +89,7 @@ const TRACKS = {
     badge: "Integration & Pilot Option",
     ask: "$0 Capital Ask",
     runway: "Immediate Software Plugin Integration",
-    summary: "Run eutropos-referee==1.0.3 alongside existing inspect-robots pipelines or via standalone isolated execution to attach software custody chains today.",
+    summary: "Run eutropos-referee==1.0.4 alongside existing inspect-robots pipelines or via standalone isolated execution to attach software custody chains today.",
     allocation: [
       "Direct Python entry-point registration inside existing inspect-robots CI / eval workflows",
       "Joint specification of 1 private hazard-escrowed surrogate family (e.g. I2 or H2)",
@@ -345,6 +345,6 @@ if (hasLockedTrack) {
   if (ey) ey.textContent = "Slide 12 \u00b7 Proposed Path Forward & Collaboration Scope";
   const h2 = document.querySelector('section[data-slide="12"] h2');
   if (h2) h2.textContent = TRACKS[requestedTrack].shortTitle;
-  document.title = `${TRACKS[requestedTrack].shortTitle} (v1.0.3) \u2014 Eutropos`;
+  document.title = `${TRACKS[requestedTrack].shortTitle} (v1.0.4) \u2014 Eutropos`;
 }
 hydrateEvidence();

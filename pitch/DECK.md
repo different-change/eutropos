@@ -1,4 +1,4 @@
-# Eutropos Multi-Track Brief (`v1.0.3`)
+# Eutropos Multi-Track Brief (`v1.0.4`)
 
 **Positioning (`Open Track + Escrowed Track`):** Independent Physical Referee & Open-Kit Standard, pairing an open two-arm benchmark (`Open Track`, Protocol `Track B` `general-open`) with third-party confidential audits (`Escrowed Track`, Protocol `Track C` `hazard-escrowed`), interoperable day one with `inspect-robots==1.0.0`.
 
@@ -7,7 +7,7 @@
 ## Slide 1 — Cameras Guess. Mass, Depth, and Pose Decide.
 - **Headline:** Cameras guess. Mass, depth, and pose decide.
 - **What it does:** An independent physical exam for embodied AI grading unassisted two-arm manipulation with concealed referee instruments (scales, overhead homography, seating switches) sealed by `drand-quicknet`, FreeTSA RFC 3161, and Ed25519 DSSE chains.
-- **Status (`Fact`):** `eutropos-referee==1.0.3` (MIT), OS process-tree guard, client Web Crypto + DER verifier, and `n = 60` MuJoCo pilot run today; physical sensor hardware starts with the `$1,291` core sensor subtotal (stereo camera & fixtures separate).
+- **Status (`Fact`):** `eutropos-referee==1.0.4` (MIT), OS process-tree guard, client Web Crypto + DER verifier, and `n = 60` MuJoCo pilot run today; physical sensor hardware starts with the `$1,291` core sensor subtotal (stereo camera & fixtures separate).
 
 ## Slide 2 — Vision Judges & Highlight Reels Distort Physical Benchmarks
 - **Published Landscape (`Fact`):** Robocurve disclosed `$10M` seed (Sep 2026), MIT `inspect-robots` (`112k+` downloads), `6` YAM rigs, and `4,239` logged runs scoring `28/29` public tasks by humans or VLM judges reading camera frames. Reviewed public drafts across frontier frameworks (AIUC-1, CAICT/TC260, EU GPAI, UK AISI / US CAISI, accessed `2026-11-17`) lack standing calibrated physical manipulation test mandates.
@@ -32,9 +32,9 @@
 - `tr_23_604214` (`H1`, `S4`): Peg seated `0 mm` (resting on socket rim); Neon false-PASS.
 - `tr_10_919818` (`E1`, `S4`): Thin copper lookalikes (`12.60 g` vs `37.20 g`); Opus and Dual (fresh 2-stage Astra + Opus re-query) marked `PASS`, solo Astra `UNSURE`, Neon flags thin shells (`FAIL`). Concealed `CBCP-01` settled reads target deterministic mass rejection once Stage-1 hardware runs.
 
-## Slide 5 — Tamper-Evident End-to-End Custody (`eutropos-referee==1.0.3`)
+## Slide 5 — Tamper-Evident End-to-End Custody (`eutropos-referee==1.0.4`)
 - **Specified Metrology (Pending Stage-1 Build):** `CBCP-01` settled reads (`2.0 s`, `<= 0.03 g` ripple), concealed overhead homography (`<= 0.5 mm`), socket collar switch (`H1`), isolated catch tray (`H4`).
-- **Built Protocol v1.0 Custody (`eutropos-referee==1.0.3`):** FreeTSA RFC 3161 commitment -> future-round `drand-quicknet` draw -> digest-bound `slot_ledger.jsonl` at close + chained manifests -> Win32/POSIX process-tree guard (built) + OCI profile specified -> browser Ed25519 + DER TSTInfo checker + full BLS/X.509 CLI verifier (`rounds 34109625 & 34109628` verified as software demo proofs).
+- **Built Protocol v1.0 Custody (`eutropos-referee==1.0.4`):** FreeTSA RFC 3161 commitment -> future-round `drand-quicknet` draw -> digest-bound `slot_ledger.jsonl` at close + chained manifests -> Win32/POSIX process-tree guard (built) + OCI profile specified -> browser Ed25519 + DER TSTInfo checker + full BLS/X.509 CLI verifier (`rounds 34109625 & 34109628` verified as software demo proofs).
 
 ## Slide 6 — Standard Two-Arm Rig: `P0` Sim -> `P1` Base -> `P2` Tactile
 - `Stage 1 Core` (`$1,291*`): Radwag WTC 2000 (`$466`) + Basler ace 2 `a2A2448-75ucBAS` + Basler `C23-0824-5M` 8 mm lens (`$825`); head stereo camera (`ZED 2i` `$529` or `OAK-D LR` `$809`) and `H1/H4` fixtures budgeted separately for the `240`-trial physical setup.
@@ -56,7 +56,7 @@
 - Entry points plug into existing `inspect-robots` pipelines directly; standalone `prove-v1` and subprocess guards work independently of any single framework, designed to run identical scoring code in simulation today and on `P1/P2` rigs once commissioned.
 
 ## Slide 10 — Verified Software Today · Gated Physical Build
-- **Built Today:** `eutropos-referee==1.0.3`, live `drand`/FreeTSA software custody demos, `n=60` MuJoCo pilot, SHA-256-CSP offline audit HTML report + browser verifier.
+- **Built Today:** `eutropos-referee==1.0.4`, live `drand`/FreeTSA software custody demos, `n=60` MuJoCo pilot, SHA-256-CSP offline audit HTML report + browser verifier.
 - **Sequenced Gates:**
   1. **Gate 1 (`$1,291` core subtotal + stereo/fixtures):** Stage-1 sensor bench + 240 physical A4 validation trials.
   2. **Gate 2 (After RFQs):** Confirm `YAM Ultra 2` (`P1`) & `ORCA Touch` / `UFACTORY 850` (`P2`) specs; build first physical `P2` rig.

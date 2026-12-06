@@ -41,6 +41,15 @@ jobs:
           m_cit = re.search(r'^version:\s*"([^"]+)"', cit_txt, re.M)
           versions = [py_ver, m_init.group(1), m_brand.group(1), m_cit.group(1)]
           assert len(set(versions)) == 1, f"Version mismatch: {versions}"
+          ver_pat = re.compile(r'(?:eutropos-referee==|@v|Release v|\bv|"version":\s*")(1\.0\.\d+)')
+          targets = [*Path("site").rglob("*.html"), *Path("pitch").glob("*.*"), Path("README.md"), Path("SECURITY.md")]
+          stale = [
+              f"{p.as_posix()}:{m.group(0)}"
+              for p in targets
+              for m in ver_pat.finditer(p.read_text(encoding="utf-8"))
+              if m.group(1) != py_ver
+          ]
+          assert not stale, f"Stale release literals: {stale}"
           print(f"VERSION_CONSISTENCY_OK={py_ver}")
           PY
       - name: Run Python test suite
